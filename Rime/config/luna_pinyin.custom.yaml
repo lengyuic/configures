@@ -1,0 +1,30 @@
+patch:
+  switches/@3/reset: 1
+  engine/translators/@before 0: lua_translator@*local_tools
+  engine/filters/@before 0: lua_filter@*local_emoji
+  recognizer/patterns/local_calc: '^v[0-9.+*/%^()-]+$'
+  recognizer/patterns/local_unicode: '^U[0-9a-fA-F]{1,6}$'
+  recognizer/patterns/local_parts: '^u[a-z]+$'
+  recognizer/patterns/local_symbols: '^v(sx|jt)$'
+  switches/@0/states: ["中", "英"]
+  schema/dependencies/@next: melt_eng
+  translator/dictionary: luna_ice
+  translator/user_dict: luna_pinyin
+  translator/prism: luna_ice
+  engine/translators/+: 
+    - table_translator@melt_eng
+    - table_translator@cn_en
+  melt_eng:
+    dictionary: melt_eng
+    enable_sentence: false
+    enable_user_dict: false
+    initial_quality: 0.8
+    comment_format: [ "xform/.*//" ]
+  cn_en:
+    dictionary: ""
+    user_dict: en_dicts/cn_en
+    db_class: stabledb
+    enable_completion: true
+    enable_sentence: false
+    initial_quality: 0.5
+    comment_format: [ "xform/.*//" ]
